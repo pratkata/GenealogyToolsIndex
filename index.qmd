@@ -1,5 +1,6 @@
 ---
 title: "The Genealogical Tools Index"
+toc: true
 ---
 
 
@@ -15,9 +16,15 @@ title: "The Genealogical Tools Index"
 
 [Library and Archives Canada - Mass-Digitized Archives](https://www.bac-lac.gc.ca/ENG/DISCOVER/MASS-DIGITIZED-ARCHIVES/Pages/introduction.aspx)
 
+### Alberta
+
+[Alberta Homestead Index](https://www.abgenealogy.ca/alberta-homestead-index)
+
 ### British Columbia
 
 [Indexes to Births, Marriages, and Deaths | BC Archives](https://search-collections.royalbcmuseum.bc.ca/Genealogy)
+
+[BC Archival Information Network](https://www.memorybc.ca/)
 
 ### New Brunswick
 
@@ -29,6 +36,12 @@ title: "The Genealogical Tools Index"
 
 [Indexes to Births, Marriages, and Deaths | Nova Scotia Archives](https://archives.novascotia.ca/vital-statistics/)
 
+
+## Ireland
+
+[Indexes to Births, Marriages, and Deaths | General Office Records](https://www.irishgenealogy.ie/)
+
+[Ulster Historical Foundation Search Index](https://ulsterhistoricalfoundation.com/)
 
 
 

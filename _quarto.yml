@@ -1,5 +1,6 @@
 project:
   type: website
+  output-dir: docs
 
 website:
   title: "GenealogyToolsIndex"
@@ -12,7 +13,7 @@ website:
 format:
   html:
     theme:
-      - cosmo
+      - materia
       - brand
     css: styles.css
     toc: true
