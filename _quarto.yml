@@ -13,10 +13,8 @@ website:
 format:
   html:
     theme:
-      - materia
+      - flatly
       - brand
     css: styles.css
     toc: true
-
-editor: visual
 
