@@ -4,17 +4,15 @@ project:
 
 website:
   title: "GenealogyToolsIndex"
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
+  # navbar:
+  #   left:
+  #     - href: index.qmd
+  #       text: Home
 
 format:
   html:
     theme:
       - darkly
-      - brand
-    css: styles.css
+      - custom.scss
     toc: true
-
+    toc-location: left

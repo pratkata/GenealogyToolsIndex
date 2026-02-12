@@ -1,6 +1,5 @@
 ---
 title: "The Genealogical Tools Index"
-toc: true
 ---
 
 ## Canada
