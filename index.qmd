@@ -3,7 +3,6 @@ title: "The Genealogical Tools Index"
 toc: true
 ---
 
-
 ## Canada
 
 [Census Returns of Canada](https://recherche-collection-search.bac-lac.gc.ca/eng/census/index)
@@ -42,7 +41,6 @@ toc: true
 [Indexes to Births, Marriages, and Deaths | General Office Records](https://www.irishgenealogy.ie/)
 
 [Ulster Historical Foundation Search Index](https://ulsterhistoricalfoundation.com/)
-
 
 
 ## Graves
