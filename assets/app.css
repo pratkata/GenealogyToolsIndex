@@ -1,0 +1,181 @@
+.gti-shell {
+  margin: 1.5rem 0 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.gti-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 0.75rem;
+}
+
+.gti-tab {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: inherit;
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.gti-tab.is-active {
+  background: #2b7a78;
+  border-color: #2b7a78;
+  color: #ffffff;
+}
+
+.gti-panel {
+  display: none;
+}
+
+.gti-panel.is-active {
+  display: block;
+}
+
+.gti-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  align-items: end;
+}
+
+.gti-field label {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.85;
+  margin-bottom: 0.25rem;
+}
+
+.gti-field input,
+.gti-field select {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+}
+
+.gti-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.9rem;
+}
+
+.gti-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
+
+.gti-card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 0.9rem;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.gti-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.5rem;
+}
+
+.gti-card-title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.gti-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.gti-badge {
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.gti-badge.access-open {
+  background: rgba(46, 160, 67, 0.25);
+}
+
+.gti-badge.access-free_account {
+  background: rgba(56, 139, 253, 0.25);
+}
+
+.gti-badge.access-freemium_index {
+  background: rgba(210, 153, 34, 0.28);
+}
+
+.gti-bookmark-btn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: inherit;
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.gti-bookmark-btn.is-saved {
+  background: #d29922;
+  border-color: #d29922;
+  color: #111111;
+  font-weight: 700;
+}
+
+.gti-checklist-group {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.gti-check-item {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0.45rem 0;
+  cursor: pointer;
+}
+
+.gti-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0 1rem;
+}
+
+.gti-table th,
+.gti-table td {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+
+.gti-note {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid #2b7a78;
+  background: rgba(43, 122, 120, 0.12);
+  margin: 0.75rem 0;
+  font-size: 0.92rem;
+}

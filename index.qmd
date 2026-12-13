@@ -2,6 +2,14 @@
 title: "The Genealogical Tools Index"
 ---
 
+A free, personal genealogy directory, 6-region jurisdiction reference, and interactive research checklists. All bookmarks and checklist progress are stored locally in your browser.
+
+```{=html}
+<link rel="stylesheet" href="assets/app.css">
+<div id="gti-app">Loading interactive directory...</div>
+<script src="assets/app.js" defer></script>
+```
+
 ## Canada
 
 [Census Returns of Canada](https://recherche-collection-search.bac-lac.gc.ca/eng/census/index)
@@ -53,4 +61,3 @@ title: "The Genealogical Tools Index"
 ## Graves
 
 [Find a Grave](https://www.findagrave.com/)
-
