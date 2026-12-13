@@ -2,8 +2,16 @@
 title: "About"
 ---
 
-About this site
+**GenealogyToolsIndex** is a curated directory of free family-history portals, historical jurisdiction guides, and personal research checklists built for non-commercial family genealogy.
 
-```{r}
-1 + 1
-```
+## Scope & Access Labels
+
+- **`open`**: Free access without registration.
+- **`free_account`**: Free access with an account on the host archive or repository.
+- **`freemium_index`**: Free index searches; viewing full images or transcripts may require credits or a subscription.
+
+## Privacy & Verification
+
+- Links are planning references only; always verify holdings, dates, and repository terms directly on the host site.
+- Checklists, bookmarks, and notes stay strictly in your browser (`localStorage`) — no data is sent to any external server.
+- Treat compiled indexes and transcripts as leads to locate original records, and redact living-person details before sharing research externally.
