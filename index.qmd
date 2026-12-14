@@ -2,7 +2,7 @@
 title: "The Genealogical Tools Index"
 ---
 
-A free, personal genealogy directory, 6-region jurisdiction reference, and interactive research checklists. All bookmarks and checklist progress are stored locally in your browser.
+A free, personal genealogy directory, 6-region jurisdiction reference, interactive research checklists, and 5-style scholarly citation comparator (Evidence Explained, Chicago, NEHGR, NGSQ, TAG). All bookmarks and checklist progress are stored locally in your browser.
 
 ```{=html}
 <link rel="stylesheet" href="assets/app.css">

@@ -88,20 +88,23 @@
   async function init() {
     const mount = document.getElementById("gti-app");
     if (!mount) return;
-    mount.textContent = "Loading curated directory, jurisdiction reference, and checklists...";
+    mount.textContent = "Loading curated directory, jurisdiction reference, checklists, and citation styles...";
 
     let resources = [];
     let regions = {};
     let checklists = {};
+    let citationStyles = { styles: [], record_types: [] };
     try {
-      const [r1, r2, r3] = await Promise.all([
+      const [r1, r2, r3, r4] = await Promise.all([
         fetch("data/genealogyResources.json").then((r) => r.json()),
         fetch("data/regions.json").then((r) => r.json()),
         fetch("data/checklists.json").then((r) => r.json()),
+        fetch("data/citationStyles.json").then((r) => r.json()),
       ]);
       resources = r1;
       regions = r2;
       checklists = r3;
+      citationStyles = r4;
     } catch (err) {
       mount.textContent = "Could not load directory JSON files (" + err.message + "). Serve via a web server rather than file://.";
       return;
@@ -116,6 +119,7 @@
       ["directory", "Free Resource Directory (" + resources.length + ")"],
       ["jurisdictions", "6-Region Jurisdiction Reference"],
       ["checklists", "Interactive Checklists"],
+      ["citations", "Citation Styles (" + (citationStyles.styles || []).length + ")"],
     ];
 
     function activateTab(id) {
@@ -352,6 +356,214 @@
     birthInput.addEventListener("input", renderChecklists);
     chkGroupSelect.addEventListener("change", renderChecklists);
     renderChecklists();
+
+    // --- TAB 4: CITATION STYLES ---
+    const citPanel = panels.citations;
+    citPanel.appendChild(
+      el(
+        "div",
+        "gti-note",
+        "Compare article-ready citation styles across Evidence Explained (4th ed.), Chicago Manual of Style (18th ed.), NEHGR (Sample Editorial Stylesheet), NGSQ (Rev. Dec 2025), and TAG. All five reject ibid. and 2-letter USPS postal codes in scholarly notes."
+      )
+    );
+
+    const citControls = el("div", "gti-controls");
+    const recTypes = citationStyles.record_types || [];
+    const citStyles = citationStyles.styles || [];
+
+    const recField = el("div", "gti-field");
+    recField.appendChild(el("label", "", "Record Type Example"));
+    const recSelect = document.createElement("select");
+    recTypes.forEach((rt) => {
+      const opt = el("option", "", rt.label);
+      opt.value = rt.id;
+      recSelect.appendChild(opt);
+    });
+    recField.appendChild(recSelect);
+    citControls.appendChild(recField);
+
+    const styleField = el("div", "gti-field");
+    styleField.appendChild(el("label", "", "Focus Publication Style"));
+    const styleSelect = document.createElement("select");
+    const allStylesOpt = el("option", "", "All 5 Citation Styles");
+    allStylesOpt.value = "";
+    styleSelect.appendChild(allStylesOpt);
+    citStyles.forEach((st) => {
+      const opt = el("option", "", st.short_label + " — " + st.name);
+      opt.value = st.id;
+      styleSelect.appendChild(opt);
+    });
+    styleField.appendChild(styleSelect);
+    citControls.appendChild(styleField);
+
+    const abbrField = el("div", "gti-field");
+    abbrField.appendChild(el("label", "", "Month / U.S. State Lookup"));
+    const abbrInput = document.createElement("input");
+    abbrInput.type = "search";
+    abbrInput.placeholder = "e.g., September, Massachusetts, Ohio, NC...";
+    abbrField.appendChild(abbrInput);
+    citControls.appendChild(abbrField);
+    citPanel.appendChild(citControls);
+
+    const abbrResult = el("div", "gti-note");
+    abbrResult.style.display = "none";
+    citPanel.appendChild(abbrResult);
+
+    function updateAbbrLookup() {
+      const q = abbrInput.value.trim().toLowerCase();
+      if (!q) {
+        abbrResult.style.display = "none";
+        abbrResult.textContent = "";
+        return;
+      }
+      const matches = [];
+      Object.values(citationStyles.month_abbreviations || {}).forEach((m) => {
+        if (m.full.toLowerCase().includes(q) || m.ngsq_note.toLowerCase() === q) {
+          matches.push(
+            m.full +
+              ": NEHGR note = " +
+              m.nehgr_note +
+              " | NGSQ note = " +
+              m.ngsq_note +
+              " | EE/CMOS = " +
+              m.full +
+              " (prose always full)"
+          );
+        }
+      });
+      Object.values(citationStyles.state_abbreviations || {}).forEach((st) => {
+        if (
+          st.full.toLowerCase().includes(q) ||
+          st.usps.toLowerCase() === q ||
+          st.traditional.toLowerCase().includes(q)
+        ) {
+          matches.push(
+            st.full +
+              ": Traditional/NEHGR/NGSQ = " +
+              st.traditional +
+              (st.spelled_out_5letter ? " (5-letter rule: spell out)" : "") +
+              " [Never USPS '" +
+              st.usps +
+              "' in notes]"
+          );
+        }
+      });
+      if (!matches.length) {
+        abbrResult.textContent = "No month or U.S. state matched '" + abbrInput.value.trim() + "'.";
+      } else {
+        abbrResult.textContent = matches.slice(0, 6).join("   ||   ");
+      }
+      abbrResult.style.display = "block";
+    }
+
+    function makeCopyBlock(label, text) {
+      const box = el("div", "gti-cit-block");
+      const head = el("div", "gti-cit-block-head");
+      head.appendChild(el("span", "", label));
+      const copyBtn = el("button", "gti-copy-btn", "Copy");
+      copyBtn.type = "button";
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        copyBtn.textContent = "Copied";
+        copyBtn.classList.add("is-copied");
+        setTimeout(() => {
+          copyBtn.textContent = "Copy";
+          copyBtn.classList.remove("is-copied");
+        }, 1200);
+      });
+      head.appendChild(copyBtn);
+      box.appendChild(head);
+      box.appendChild(el("div", "gti-cit-text", text));
+      return box;
+    }
+
+    const citGrid = el("div", "gti-cit-grid");
+    citPanel.appendChild(citGrid);
+
+    const nehgrRulesBox = el("div", "gti-checklist-group");
+    citPanel.appendChild(nehgrRulesBox);
+
+    function renderCitations() {
+      citGrid.textContent = "";
+      const selectedType = recTypes.find((r) => r.id === recSelect.value) || recTypes[0];
+      const filterStyle = styleSelect.value;
+
+      citStyles
+        .filter((st) => !filterStyle || st.id === filterStyle)
+        .forEach((st) => {
+          const card = el("div", "gti-cit-card");
+          const head = el("div", "gti-card-head");
+          const titleWrap = el("div", "");
+          titleWrap.appendChild(el("div", "gti-card-title", st.name));
+          titleWrap.appendChild(el("div", "", st.edition));
+          head.appendChild(titleWrap);
+          const link = el("a", "", "Guide");
+          link.href = st.guide_url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          head.appendChild(link);
+          card.appendChild(head);
+
+          const badges = el("div", "gti-badges");
+          badges.appendChild(el("span", "gti-badge", "No ibid."));
+          badges.appendChild(el("span", "gti-badge", st.short_label));
+          badges.appendChild(el("span", "gti-badge", st.month_style.replace(/_/g, " ")));
+          card.appendChild(badges);
+
+          card.appendChild(el("div", "", st.summary));
+
+          if (selectedType && selectedType.examples && selectedType.examples[st.id]) {
+            const ex = selectedType.examples[st.id];
+            if (ex.first) card.appendChild(makeCopyBlock("First Full Note — " + selectedType.label, ex.first));
+            if (ex.subsequent) card.appendChild(makeCopyBlock("Subsequent Short Note", ex.subsequent));
+            if (ex.key_entry) card.appendChild(makeCopyBlock("NEHGR Key to Short Citations", ex.key_entry));
+            if (ex.bibliography) card.appendChild(makeCopyBlock("Bibliography Entry", ex.bibliography));
+            if (ex.note) card.appendChild(el("div", "gti-note", ex.note));
+          }
+
+          const ul = el("ul", "gti-cit-rules");
+          (st.distinctive_rules || []).forEach((rule) => {
+            ul.appendChild(el("li", "", rule));
+          });
+          card.appendChild(ul);
+          citGrid.appendChild(card);
+        });
+
+      nehgrRulesBox.textContent = "";
+      const nr = citationStyles.nehgr_editorial_rules || {};
+      nehgrRulesBox.appendChild(el("h4", "", "NEHGR Editorial & Typography Rules (sample-stylesheet.pdf)"));
+      const tbl = el("table", "gti-table");
+      const thead = document.createElement("thead");
+      const htr = document.createElement("tr");
+      htr.appendChild(el("th", "", "Category"));
+      htr.appendChild(el("th", "", "Rule & Example"));
+      thead.appendChild(htr);
+      tbl.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      [
+        ["Main Subject (Register)", (nr.typography || {}).main_person || ""],
+        ["Children & Grandchildren", ((nr.typography || {}).children_list_head || "") + " / " + ((nr.typography || {}).grandchildren || "")],
+        ["Lineage Line", (nr.typography || {}).lineage_line || ""],
+        ["Names & Suffixes", ((nr.personal_names || {}).initials || "") + " " + ((nr.personal_names || {}).suffixes || "") + " " + ((nr.personal_names || {}).married_names || "")],
+        ["Dates & Double Dates", ((nr.dates_and_numbers || {}).narrative_date || "") + " " + ((nr.dates_and_numbers || {}).double_dates || "")],
+        ["Numbers & Punctuation", ((nr.dates_and_numbers || {}).numbers || "") + " " + ((nr.dates_and_numbers || {}).children_list_punctuation || "")],
+      ].forEach(([k, v]) => {
+        if (!v) return;
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", "", k));
+        tr.appendChild(el("td", "", v));
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      nehgrRulesBox.appendChild(tbl);
+    }
+
+    recSelect.addEventListener("change", renderCitations);
+    styleSelect.addEventListener("change", renderCitations);
+    abbrInput.addEventListener("input", updateAbbrLookup);
+    renderCitations();
 
     Object.values(panels).forEach((p) => shell.appendChild(p));
     mount.appendChild(shell);
