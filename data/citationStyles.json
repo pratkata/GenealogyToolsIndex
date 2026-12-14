@@ -1,0 +1,526 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Structured rulesets, abbreviation tables, editorial conventions, and worked synthetic examples for scholarly genealogical citations across Evidence Explained (4th ed.), Chicago Manual of Style (18th ed.), NEHGR, NGSQ (Rev. Dec 2025), and TAG.",
+  "styles": [
+    {
+      "id": "ee",
+      "name": "Evidence Explained",
+      "edition": "4th ed. (2024)",
+      "short_label": "EE 4th",
+      "publisher_or_org": "Elizabeth Shown Mills / Genealogical Publishing Co.",
+      "guide_url": "https://www.evidenceexplained.com/",
+      "summary": "Layered genealogical citation standard separating what is cited, the intermediate digital provider or microfilm copy consulted, and the underlying original record.",
+      "punctuation": {
+        "layer_separator": "; ",
+        "citation_ending": ".",
+        "forbid_ibid": true,
+        "uses_short_form": true,
+        "requires_access_date": true
+      },
+      "date_format": "day_month_year_full",
+      "month_style": "full_or_traditional",
+      "url_policy": "full_https_url_with_access_date",
+      "place_policy": "traditional_state_abbreviations_no_usps",
+      "census_policy": "include_population_schedule_and_layers",
+      "distinctive_rules": [
+        "Separate physical/digital source layers with semicolons; prepend 'citing' before the underlying original layer.",
+        "Always identify the specific image, database, full https:// URL, and accessed DD Month YYYY date for online derivatives.",
+        "Avoid ibid. when any ambiguity is possible; prefer concise author-title-locator short forms.",
+        "Keep traditional U.S. state abbreviations (Mass., Conn., N.C.) and spell out Idaho, Iowa, Maine, Ohio, Texas, Utah, Alaska, and Hawaii; never use 2-letter USPS ZIP codes."
+      ]
+    },
+    {
+      "id": "cmos",
+      "name": "The Chicago Manual of Style",
+      "edition": "18th ed. (2024)",
+      "short_label": "CMOS 18th",
+      "publisher_or_org": "University of Chicago Press",
+      "guide_url": "https://www.chicagomanualofstyle.org/",
+      "summary": "Humanities notes-and-bibliography foundation underlying NEHGR, NGSQ, TAG, and Evidence Explained.",
+      "punctuation": {
+        "layer_separator": "; ",
+        "citation_ending": ".",
+        "forbid_ibid": true,
+        "uses_short_form": true,
+        "requires_access_date": false
+      },
+      "date_format": "month_day_year_or_day_month_year",
+      "month_style": "traditional",
+      "url_policy": "full_https_url",
+      "place_policy": "traditional_state_abbreviations_no_usps",
+      "census_policy": "standard_archival_note",
+      "distinctive_rules": [
+        "Provides distinct Full Note, Short Note (subsequent citations), and Bibliography (Source List) forms.",
+        "Discourages ibid. in favor of short notes (Author, Short Title, page).",
+        "Uses Oxford/serial commas, en dashes for inclusive page and date ranges (25–26, 1934–1936), and traditional non-ZIP state abbreviations.",
+        "In CMOS 18th, access dates are optional unless no publication or revision date is available and the resource is time-sensitive."
+      ]
+    },
+    {
+      "id": "nehgr",
+      "name": "The New England Historical and Genealogical Register",
+      "edition": "American Ancestors Sample Editorial Stylesheet",
+      "short_label": "NEHGR",
+      "publisher_or_org": "New England Historic Genealogical Society (American Ancestors)",
+      "guide_url": "https://www.americanancestors.org/sites/default/files/2021-10/sample-stylesheet.pdf",
+      "summary": "Register-format scholarly journal style using day-month-year dates, 5-letter month and U.S. state abbreviation rules in notes, [hereafter Short Title] brackets, and a Key to Short Citations.",
+      "punctuation": {
+        "layer_separator": "; ",
+        "citation_ending": ".",
+        "forbid_ibid": true,
+        "uses_short_form": true,
+        "uses_hereafter_key": true,
+        "requires_access_date": true
+      },
+      "date_format": "day_month_year_5letter_rule",
+      "month_style": "nehgr_5letter",
+      "url_policy": "full_https_url_with_access_date",
+      "place_policy": "nehgr_5letter_states",
+      "census_policy": "traditional_register_note",
+      "distinctive_rules": [
+        "Never use ibid. Cite first in full followed by [hereafter Short Title]; compile an alphabetical Key to Short Citations listing every short key and full source expansion.",
+        "In footnotes/endnotes and children's lists, spell out months and U.S. states with 5 or fewer letters (March, April, May, June, July; Idaho, Iowa, Maine, Ohio, Texas, Utah, plus Alaska and Hawaii) and abbreviate longer months/states with periods (Jan., Feb., Aug., Sept., Oct., Nov., Dec.; Mass., Conn., Okla.).",
+        "Narrative prose spells out full dates in day-month-year order (1 November 1837), writes double dates as 1714/5 or inferred 1714[/5], spells out numbers 1–99 (numerals 100+, ages like 'age 6', and 'percent'), and never puts a comma before Jr. or Sr.",
+        "Register typography uses BOLDFACE CAPS & SMALL CAPS for the main subject, REGULAR CAPS & SMALL CAPS with lowercase Roman numerals (i., ii.) for children (semicolons for subject vitals, commas for spouse details), and italics with non-italic superscript generation numbers for lineage lines."
+      ]
+    },
+    {
+      "id": "ngsq",
+      "name": "National Genealogical Society Quarterly",
+      "edition": "Style Sheet Rev. 12/8/2025",
+      "short_label": "NGSQ (Dec 2025)",
+      "publisher_or_org": "National Genealogical Society",
+      "guide_url": "https://www.ngsgenealogy.org/wp-content/uploads/2026/01/2025.12.8-NGSQ-style-sheet.pdf",
+      "summary": "Scholarly journal style built on CMOS 18th and EE 4th featuring 3-letter periodless months, volume:page colon notation, www-prefixed domain trimming, and strict census/provider conventions.",
+      "punctuation": {
+        "layer_separator": "; ",
+        "multi_source_joiner": " Also, ",
+        "volume_page_separator": ":",
+        "citation_ending": ".",
+        "forbid_ibid": true,
+        "uses_short_form": true,
+        "requires_access_date": true
+      },
+      "date_format": "day_month_year_3letter_no_period",
+      "month_style": "ngsq_3letter_no_period",
+      "url_policy": "keep_www_drop_scheme_else_https",
+      "place_policy": "ngsq_us_abbreviated_non_us_spelled_out",
+      "census_policy": "ngsq_omit_pop_sch_ed_spell_then_abbr",
+      "distinctive_rules": [
+        "Never use ibid. Join multiple sources in the same note with 'Also,'. Omit 'vol.' and 'p.' in volume:page references (e.g., 4:55). Use 'see' without a following comma after explanatory prose.",
+        "Use three-letter month abbreviations without periods (Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec) in notes; spell out months in court terms (October term).",
+        "Abbreviate U.S. counties and traditional states without internal spaces in notes (Hartford Co., Vt.; N.C., N.Y.); spell out non-U.S. places in both first and subsequent citations.",
+        "Keep www. and drop http:// or https:// (www.ancestry.com/...); keep https:// if there is no www.",
+        "Omit 'population schedule' in U.S. census notes. On first use spell out 'enumeration district (ED)', 'dwelling', 'family', 'folio', 'precinct', 'district'; in subsequent notes use ED, dwell., fam., dwell./fam., fol., prect., dist.",
+        "Cite the underlying document before the website. Omit Ancestry collection titles in positive citations (keep for negative searches). FamilySearch uses 'Image Group Number (IGN)' then 'IGN' without URL. Quote Find A Grave handles (\"No Reins\"). Tables/charts are self-contained (first note in a table must be full)."
+      ]
+    },
+    {
+      "id": "tag",
+      "name": "The American Genealogist",
+      "edition": "Submissions Guidelines",
+      "short_label": "TAG",
+      "publisher_or_org": "The American Genealogist",
+      "guide_url": "https://americangenealogist.com/submissions/",
+      "summary": "Independent peer-reviewed scholarly journal following CMOS notes style, forbidding Ibid., and requiring descriptive online hierarchy paths with root-domain-only URLs.",
+      "punctuation": {
+        "layer_separator": "; ",
+        "citation_ending": ".",
+        "forbid_ibid": true,
+        "uses_short_form": true,
+        "requires_access_date": false
+      },
+      "date_format": "day_month_year_traditional",
+      "month_style": "traditional",
+      "url_policy": "root_domain_only_roman",
+      "place_policy": "traditional_state_abbreviations_no_usps",
+      "census_policy": "descriptive_hierarchy_with_root_domain",
+      "distinctive_rules": [
+        "Follows CMOS notes style closely with an upper manuscript length guideline of ~8,000 words.",
+        "Never use Ibid. Use unambiguous short author-title-page citations on subsequent references.",
+        "For online databases and digitized records, describe the hierarchical path within the site and cite only the root domain in Roman type (ancestry.com, familysearch.org, findagrave.com, fold3.com, americanancestors.org) — no deep link URLs.",
+        "Rejects citations to unsourced online pedigree trees; cite only compiled articles or scholarly studies naming author, title, and publication date."
+      ]
+    }
+  ],
+  "month_abbreviations": {
+    "1": {
+      "full": "January",
+      "nehgr_note": "Jan.",
+      "ngsq_note": "Jan",
+      "cmos_ee_note": "Jan."
+    },
+    "2": {
+      "full": "February",
+      "nehgr_note": "Feb.",
+      "ngsq_note": "Feb",
+      "cmos_ee_note": "Feb."
+    },
+    "3": {
+      "full": "March",
+      "nehgr_note": "March",
+      "ngsq_note": "Mar",
+      "cmos_ee_note": "March"
+    },
+    "4": {
+      "full": "April",
+      "nehgr_note": "April",
+      "ngsq_note": "Apr",
+      "cmos_ee_note": "April"
+    },
+    "5": {
+      "full": "May",
+      "nehgr_note": "May",
+      "ngsq_note": "May",
+      "cmos_ee_note": "May"
+    },
+    "6": {
+      "full": "June",
+      "nehgr_note": "June",
+      "ngsq_note": "Jun",
+      "cmos_ee_note": "June"
+    },
+    "7": {
+      "full": "July",
+      "nehgr_note": "July",
+      "ngsq_note": "Jul",
+      "cmos_ee_note": "July"
+    },
+    "8": {
+      "full": "August",
+      "nehgr_note": "Aug.",
+      "ngsq_note": "Aug",
+      "cmos_ee_note": "Aug."
+    },
+    "9": {
+      "full": "September",
+      "nehgr_note": "Sept.",
+      "ngsq_note": "Sep",
+      "cmos_ee_note": "Sept."
+    },
+    "10": {
+      "full": "October",
+      "nehgr_note": "Oct.",
+      "ngsq_note": "Oct",
+      "cmos_ee_note": "Oct."
+    },
+    "11": {
+      "full": "November",
+      "nehgr_note": "Nov.",
+      "ngsq_note": "Nov",
+      "cmos_ee_note": "Nov."
+    },
+    "12": {
+      "full": "December",
+      "nehgr_note": "Dec.",
+      "ngsq_note": "Dec",
+      "cmos_ee_note": "Dec."
+    }
+  },
+  "state_abbreviations": {
+    "AL": { "full": "Alabama", "traditional": "Ala.", "usps": "AL", "spelled_out_5letter": false },
+    "AK": { "full": "Alaska", "traditional": "Alaska", "usps": "AK", "spelled_out_5letter": true },
+    "AZ": { "full": "Arizona", "traditional": "Ariz.", "usps": "AZ", "spelled_out_5letter": false },
+    "AR": { "full": "Arkansas", "traditional": "Ark.", "usps": "AR", "spelled_out_5letter": false },
+    "CA": { "full": "California", "traditional": "Calif.", "usps": "CA", "spelled_out_5letter": false },
+    "CO": { "full": "Colorado", "traditional": "Colo.", "usps": "CO", "spelled_out_5letter": false },
+    "CT": { "full": "Connecticut", "traditional": "Conn.", "usps": "CT", "spelled_out_5letter": false },
+    "DE": { "full": "Delaware", "traditional": "Del.", "usps": "DE", "spelled_out_5letter": false },
+    "DC": { "full": "District of Columbia", "traditional": "D.C.", "usps": "DC", "spelled_out_5letter": false },
+    "FL": { "full": "Florida", "traditional": "Fla.", "usps": "FL", "spelled_out_5letter": false },
+    "GA": { "full": "Georgia", "traditional": "Ga.", "usps": "GA", "spelled_out_5letter": false },
+    "HI": { "full": "Hawaii", "traditional": "Hawaii", "usps": "HI", "spelled_out_5letter": true },
+    "ID": { "full": "Idaho", "traditional": "Idaho", "usps": "ID", "spelled_out_5letter": true },
+    "IL": { "full": "Illinois", "traditional": "Ill.", "usps": "IL", "spelled_out_5letter": false },
+    "IN": { "full": "Indiana", "traditional": "Ind.", "usps": "IN", "spelled_out_5letter": false },
+    "IA": { "full": "Iowa", "traditional": "Iowa", "usps": "IA", "spelled_out_5letter": true },
+    "KS": { "full": "Kansas", "traditional": "Kans.", "usps": "KS", "spelled_out_5letter": false },
+    "KY": { "full": "Kentucky", "traditional": "Ky.", "usps": "KY", "spelled_out_5letter": false },
+    "LA": { "full": "Louisiana", "traditional": "La.", "usps": "LA", "spelled_out_5letter": false },
+    "ME": { "full": "Maine", "traditional": "Maine", "usps": "ME", "spelled_out_5letter": true },
+    "MD": { "full": "Maryland", "traditional": "Md.", "usps": "MD", "spelled_out_5letter": false },
+    "MA": { "full": "Massachusetts", "traditional": "Mass.", "usps": "MA", "spelled_out_5letter": false },
+    "MI": { "full": "Michigan", "traditional": "Mich.", "usps": "MI", "spelled_out_5letter": false },
+    "MN": { "full": "Minnesota", "traditional": "Minn.", "usps": "MN", "spelled_out_5letter": false },
+    "MS": { "full": "Mississippi", "traditional": "Miss.", "usps": "MS", "spelled_out_5letter": false },
+    "MO": { "full": "Missouri", "traditional": "Mo.", "usps": "MO", "spelled_out_5letter": false },
+    "MT": { "full": "Montana", "traditional": "Mont.", "usps": "MT", "spelled_out_5letter": false },
+    "NE": { "full": "Nebraska", "traditional": "Nebr.", "usps": "NE", "spelled_out_5letter": false },
+    "NV": { "full": "Nevada", "traditional": "Nev.", "usps": "NV", "spelled_out_5letter": false },
+    "NH": { "full": "New Hampshire", "traditional": "N.H.", "usps": "NH", "spelled_out_5letter": false },
+    "NJ": { "full": "New Jersey", "traditional": "N.J.", "usps": "NJ", "spelled_out_5letter": false },
+    "NM": { "full": "New Mexico", "traditional": "N.Mex.", "usps": "NM", "spelled_out_5letter": false },
+    "NY": { "full": "New York", "traditional": "N.Y.", "usps": "NY", "spelled_out_5letter": false },
+    "NC": { "full": "North Carolina", "traditional": "N.C.", "usps": "NC", "spelled_out_5letter": false },
+    "ND": { "full": "North Dakota", "traditional": "N.Dak.", "usps": "ND", "spelled_out_5letter": false },
+    "OH": { "full": "Ohio", "traditional": "Ohio", "usps": "OH", "spelled_out_5letter": true },
+    "OK": { "full": "Oklahoma", "traditional": "Okla.", "usps": "OK", "spelled_out_5letter": false },
+    "OR": { "full": "Oregon", "traditional": "Oreg.", "usps": "OR", "spelled_out_5letter": false },
+    "PA": { "full": "Pennsylvania", "traditional": "Pa.", "usps": "PA", "spelled_out_5letter": false },
+    "RI": { "full": "Rhode Island", "traditional": "R.I.", "usps": "RI", "spelled_out_5letter": false },
+    "SC": { "full": "South Carolina", "traditional": "S.C.", "usps": "SC", "spelled_out_5letter": false },
+    "SD": { "full": "South Dakota", "traditional": "S.Dak.", "usps": "SD", "spelled_out_5letter": false },
+    "TN": { "full": "Tennessee", "traditional": "Tenn.", "usps": "TN", "spelled_out_5letter": false },
+    "TX": { "full": "Texas", "traditional": "Texas", "usps": "TX", "spelled_out_5letter": true },
+    "UT": { "full": "Utah", "traditional": "Utah", "usps": "UT", "spelled_out_5letter": true },
+    "VT": { "full": "Vermont", "traditional": "Vt.", "usps": "VT", "spelled_out_5letter": false },
+    "VA": { "full": "Virginia", "traditional": "Va.", "usps": "VA", "spelled_out_5letter": false },
+    "WA": { "full": "Washington", "traditional": "Wash.", "usps": "WA", "spelled_out_5letter": false },
+    "WV": { "full": "West Virginia", "traditional": "W.Va.", "usps": "WV", "spelled_out_5letter": false },
+    "WI": { "full": "Wisconsin", "traditional": "Wis.", "usps": "WI", "spelled_out_5letter": false },
+    "WY": { "full": "Wyoming", "traditional": "Wyo.", "usps": "WY", "spelled_out_5letter": false }
+  },
+  "nehgr_editorial_rules": {
+    "source_pdf": "https://www.americanancestors.org/sites/default/files/2021-10/sample-stylesheet.pdf",
+    "typography": {
+      "main_person": "BOLDFACE CAPS & SMALL CAPS with Arabic Register number if carried forward.",
+      "children_list_head": "REGULAR CAPS & SMALL CAPS with lowercase Roman numerals (i., ii., iii., ...).",
+      "grandchildren": "Italicized names inside child's entry.",
+      "lineage_line": "Italicized names with non-italic superscript generation numbers, using en dashes across consecutive generations: (John Amory^8, John^7–5, Ebenezer^4, John^3–2, Percival^1)."
+    },
+    "personal_names": {
+      "initials": "Space between multiple initials (C. P. Frenyear).",
+      "nicknames": "Enclose in double quotation marks (\"Lou\").",
+      "suffixes": "No comma before Jr. or Sr. (John Alden Jr.).",
+      "married_names": "Enclose maiden surname in parentheses: Mary (Smith) Doe; sequential marriages: Mary (Smith) (Doe) Roe.",
+      "unknown_name": "Five underscores (_____) or bracketed question mark ([?]).",
+      "variant_spellings": "Separate with a slash (Smith/Smyth)."
+    },
+    "dates_and_numbers": {
+      "narrative_date": "day month year with spelled-out month (1 November 1837).",
+      "double_dates": "Old Style/New Style Jan 1–Mar 24 before 1752 written 1714/5, or 1714[/5] when the second year is inferred.",
+      "numbers": "Spell out 1–99 in narrative text; use numerals for 100+, dates, measurements, 'percent' (50 percent), and ages (age 6).",
+      "children_list_punctuation": "Semicolons separate the child's own vital facts (b., bap., m., d., bur., unm., d.y., div., Co.); commas separate the spouse's details."
+    },
+    "register_abbreviations": {
+      "vitals": ["b.", "bap.", "m.", "d.", "bur.", "unm.", "d.y.", "div.", "Co."],
+      "short_citation_flow": "Append [hereafter Short Title] to first full note; use Short Title in later notes; include an alphabetical Key to Short Citations section."
+    }
+  },
+  "record_types": [
+    {
+      "id": "census",
+      "label": "U.S. Federal Census (1880)",
+      "description": "Online digital image of a post-1840 federal census population schedule with enumeration district, page, dwelling, and family numbers.",
+      "examples": {
+        "ee": {
+          "first": "1880 U.S. census, Worcester County, Massachusetts, population schedule, town of Paxton, enumeration district (ED) 812, p. 14B, dwelling 132, family 141, Thomas Aldridge household; digital image, FamilySearch (https://www.familysearch.org/ark:/61903/1:1:example : accessed 12 April 2026); citing NARA microfilm publication T9, roll 564.",
+          "subsequent": "1880 U.S. census, Worcester Co., Mass., pop. sch., Paxton, ED 812, p. 14B, dwell. 132, fam. 141, Thomas Aldridge household.",
+          "short_key": "1880 U.S. Census, Worcester Co., Mass."
+        },
+        "cmos": {
+          "first": "1880 U.S. Census, Worcester County, Mass., population schedule, town of Paxton, ED 812, p. 14B, dwelling 132, family 141, Thomas Aldridge household, FamilySearch, https://www.familysearch.org/ark:/61903/1:1:example, NARA microfilm T9, roll 564.",
+          "subsequent": "1880 U.S. Census, Worcester Co., Mass., ED 812, p. 14B, Aldridge household.",
+          "bibliography": "U.S. Bureau of the Census. Ninth Census of the United States, 1880: Worcester County, Massachusetts. NARA microfilm publication T9, roll 564. Digital images. FamilySearch. https://www.familysearch.org."
+        },
+        "nehgr": {
+          "first": "1880 U.S. Census, Paxton, Worcester Co., Mass., roll 564, p. 14B, Thomas Aldridge household, FamilySearch (https://www.familysearch.org/ark:/61903/1:1:example : accessed 12 April 2026), citing NARA microfilm T9 [hereafter 1880 U.S. Census, Paxton, Mass.].",
+          "subsequent": "1880 U.S. Census, Paxton, Mass., p. 14B.",
+          "key_entry": "1880 U.S. Census, Paxton, Mass. — 1880 U.S. Census, Paxton, Worcester Co., Mass., NARA microfilm T9, roll 564, FamilySearch (https://www.familysearch.org/ark:/61903/1:1:example : accessed 12 April 2026)."
+        },
+        "ngsq": {
+          "first": "1880 U.S. census, Worcester Co., Mass., town of Paxton, enumeration district (ED) 812, p. 14B, dwelling 132, family 141, Thomas Aldridge household; imaged from National Archives (NA) microfilm T9, roll 564, in \"United States Census, 1880,\" FamilySearch, Image Group Number (IGN) 5160809, accessed 12 Apr 2026.",
+          "subsequent": "1880 U.S. census, Worcester Co., Mass., Paxton, ED 812, p. 14B, dwell. 132, fam. 141, Aldridge household, IGN 5160809.",
+          "note": "Omits 'population schedule', uses 'Image Group Number (IGN)' then 'IGN' without URL, spells out enumeration district/dwelling/family on first use, abbreviates ED/dwell./fam. later."
+        },
+        "tag": {
+          "first": "1880 U.S. census, town of Paxton, Worcester Co., Mass., ED 812, p. 14B, dwelling 132, family 141, Thomas Aldridge household; digital image in United States Census, 1880, at familysearch.org, from NARA microfilm T9, roll 564.",
+          "subsequent": "1880 U.S. census, Paxton, Worcester Co., Mass., p. 14B, Aldridge household.",
+          "note": "Uses hierarchical descriptive website path and root domain only (familysearch.org) in Roman type; never uses Ibid."
+        }
+      }
+    },
+    {
+      "id": "vital",
+      "label": "Civil Vital Certificate (State Death Record)",
+      "description": "State death certificate held by a state archive or health department and viewed as a digitized image.",
+      "examples": {
+        "ee": {
+          "first": "Massachusetts, State Board of Health, death certificate no. 412 (28 September 1912), Hannah (Benson) Aldridge; \"Massachusetts Deaths, 1841–1915,\" digital image, FamilySearch (https://www.familysearch.org/ark:/61903/1:1:vital : accessed 14 April 2026); citing Massachusetts Archives, Boston.",
+          "subsequent": "Mass. death certificate no. 412 (1912), Hannah (Benson) Aldridge.",
+          "short_key": "Mass. Death Cert. 412 (1912)"
+        },
+        "cmos": {
+          "first": "Massachusetts State Board of Health, death certificate no. 412 (September 28, 1912), Hannah (Benson) Aldridge, Massachusetts Archives, Boston, digital image, \"Massachusetts Deaths, 1841–1915,\" FamilySearch, https://www.familysearch.org/ark:/61903/1:1:vital.",
+          "subsequent": "Massachusetts death certificate no. 412 (1912), Hannah (Benson) Aldridge.",
+          "bibliography": "Massachusetts. State Board of Health. Death Certificates, 1841–1915. Massachusetts Archives, Boston. Digital images. FamilySearch. https://www.familysearch.org."
+        },
+        "nehgr": {
+          "first": "Massachusetts State Board of Health, death certificate no. 412 (28 Sept. 1912), Hannah (Benson) Aldridge, \"Massachusetts Deaths, 1841–1915,\" FamilySearch (https://www.familysearch.org/ark:/61903/1:1:vital : accessed 14 April 2026) [hereafter Mass. Death Cert. 412 (1912)].",
+          "subsequent": "Mass. Death Cert. 412 (1912).",
+          "key_entry": "Mass. Death Cert. 412 (1912) — Massachusetts State Board of Health, death certificate no. 412 (28 Sept. 1912), Hannah (Benson) Aldridge, Massachusetts Archives, Boston; FamilySearch (https://www.familysearch.org/ark:/61903/1:1:vital : accessed 14 April 2026)."
+        },
+        "ngsq": {
+          "first": "Massachusetts State Board of Health, death certificate no. 412 (28 Sep 1912), Hannah (Benson) Aldridge, Massachusetts Archives, Boston; imaged in \"Massachusetts Deaths, 1841–1915,\" FamilySearch, Image Group Number (IGN) 4284102, accessed 14 Apr 2026.",
+          "subsequent": "Mass. death certificate no. 412 (1912), Hannah (Benson) Aldridge, IGN 4284102.",
+          "note": "Uses 3-letter periodless months (Sep, Apr) and traditional Mass. abbreviation; drops FamilySearch URL after first/full IGN citation."
+        },
+        "tag": {
+          "first": "Massachusetts State Board of Health, death certificate no. 412 (28 Sept. 1912), Hannah (Benson) Aldridge, Massachusetts Archives, Boston; digital image in Massachusetts Deaths, 1841–1915, at familysearch.org.",
+          "subsequent": "Massachusetts death certificate no. 412 (1912), Hannah (Benson) Aldridge.",
+          "note": "Root-domain-only URL (familysearch.org) and descriptive collection hierarchy."
+        }
+      }
+    },
+    {
+      "id": "church",
+      "label": "Church / Parish Baptismal Register (Non-U.S.)",
+      "description": "Non-U.S. parish baptismal entry filmed by FamilySearch, illustrating NGSQ non-U.S. place spelling rules vs. U.S. rules.",
+      "examples": {
+        "ee": {
+          "first": "Church of England, Parish of St. Mary (Bury St Edmunds, Suffolk, England), Parish Registers, 1538–1900, baptisms 1804–1835, p. 47, entry 374, Samuel Whitmore (bap. 7 May 1819); FHL microfilm 950442, item 2; digitized at FamilySearch (https://www.familysearch.org/ark:/61903/3:1:church : accessed 18 April 2026).",
+          "subsequent": "Parish of St. Mary (Bury St Edmunds, Suffolk), baptisms 1804–1835, p. 47, Samuel Whitmore (1819).",
+          "short_key": "St. Mary Bury St Edmunds Baptisms"
+        },
+        "cmos": {
+          "first": "Parish of St. Mary (Bury St Edmunds, Suffolk, England), Baptism Register, 1804–1835, p. 47, no. 374, Samuel Whitmore, May 7, 1819, FHL microfilm 950442, item 2, FamilySearch, https://www.familysearch.org/ark:/61903/3:1:church.",
+          "subsequent": "St. Mary (Bury St Edmunds), Baptism Register, p. 47, Samuel Whitmore.",
+          "bibliography": "Church of England. Parish of St. Mary (Bury St Edmunds, Suffolk, England). Parish Registers, 1538–1900. FHL microfilm 950442. FamilySearch. https://www.familysearch.org."
+        },
+        "nehgr": {
+          "first": "Parish of St. Mary, Bury St Edmunds, Suffolk, England, Baptism Register, 1804–1835, p. 47, Samuel Whitmore (bap. 7 May 1819), FHL microfilm 950442, item 2; FamilySearch (https://www.familysearch.org/ark:/61903/3:1:church : accessed 18 April 2026) [hereafter St. Mary Bury St Edmunds Baptisms].",
+          "subsequent": "St. Mary Bury St Edmunds Baptisms, p. 47.",
+          "key_entry": "St. Mary Bury St Edmunds Baptisms — Church of England, Parish of St. Mary, Bury St Edmunds, Suffolk, England, Baptism Register, 1804–1835, FHL microfilm 950442, item 2, FamilySearch (https://www.familysearch.org/ark:/61903/3:1:church : accessed 18 April 2026)."
+        },
+        "ngsq": {
+          "first": "Church of England, Parish of St. Mary, Bury St Edmunds, Suffolk, England, Baptism Register, 1804–1835, p. 47, no. 374, Samuel Whitmore, 7 May 1819; imaged in \"Suffolk, England, Church of England Baptisms, 1538–1910,\" FamilySearch, Image Group Number (IGN) 4008123, accessed 18 Apr 2026.",
+          "subsequent": "Parish of St. Mary, Bury St Edmunds, Suffolk, England, Baptism Register, 1804–1835, p. 47, Samuel Whitmore, IGN 4008123.",
+          "note": "Per NGSQ Dec 2025 style sheet, non-U.S. places (Bury St Edmunds, Suffolk, England) remain spelled out in full in both first and subsequent citations."
+        },
+        "tag": {
+          "first": "Parish of St. Mary, Bury St Edmunds, Suffolk, England, Baptism Register, 1804–1835, p. 47, no. 374, Samuel Whitmore, 7 May 1819; digital image in Suffolk Church of England Registers at familysearch.org.",
+          "subsequent": "St. Mary, Bury St Edmunds, Baptism Register, p. 47, Samuel Whitmore.",
+          "note": "Descriptive path within site plus root domain familysearch.org."
+        }
+      }
+    },
+    {
+      "id": "land_probate",
+      "label": "County Probate Estate Packet (Probate & Deeds)",
+      "description": "Recorded county probate file or estate packet demonstrating volume:page and repository nuances.",
+      "examples": {
+        "ee": {
+          "first": "Hartford County, Connecticut, Probate Court, Estate of Jonathan Prescott, file 4418 (1794), Hartford Probate District; \"Connecticut, U.S., Wills and Probate Records, 1609–1999,\" digital image, Ancestry (https://www.ancestry.com/search/collections/9049 : accessed 16 April 2026); citing Connecticut State Library, Hartford.",
+          "subsequent": "Hartford Co., Conn., Estate of Jonathan Prescott, file 4418 (1794).",
+          "short_key": "Hartford Co. Probate File 4418"
+        },
+        "cmos": {
+          "first": "Hartford County Probate Court (Connecticut), Estate of Jonathan Prescott, file 4418 (1794), record book 25, pp. 112–114, Connecticut State Library, Hartford, digital image, Ancestry, https://www.ancestry.com/search/collections/9049.",
+          "subsequent": "Hartford Co. Probate Court, Estate of Jonathan Prescott, 25:112–14.",
+          "bibliography": "Hartford County, Connecticut. Probate Court. Estate Files, 1641–1880. Connecticut State Library, Hartford. Digital images. Ancestry. https://www.ancestry.com."
+        },
+        "nehgr": {
+          "first": "Hartford Co., Conn., Probate Court, Estate of Jonathan Prescott (1794), file 4418, vol. 25, pp. 112–14, Connecticut State Library, Hartford; \"Connecticut, U.S., Wills and Probate Records,\" Ancestry (https://www.ancestry.com/search/collections/9049 : accessed 16 April 2026) [hereafter Hartford Co. Probate File 4418].",
+          "subsequent": "Hartford Co. Probate File 4418, 25:112–14.",
+          "key_entry": "Hartford Co. Probate File 4418 — Hartford County, Connecticut, Probate Court, Estate of Jonathan Prescott (1794), file 4418, vol. 25, Connecticut State Library, Hartford; Ancestry (https://www.ancestry.com/search/collections/9049 : accessed 16 April 2026)."
+        },
+        "ngsq": {
+          "first": "Hartford Co., Conn., Probate Court, Estate of Jonathan Prescott (1794), file 4418, 25:112–14, Connecticut State Library, Hartford; imaged at www.ancestry.com/search/collections/9049, accessed 16 Apr 2026.",
+          "subsequent": "Hartford Co., Conn., Estate of Jonathan Prescott, file 4418, 25:112–14.",
+          "note": "Uses 25:112–14 without 'vol.' or 'pp.'; keeps www. and drops https://; omits Ancestry collection title in positive citations."
+        },
+        "tag": {
+          "first": "Hartford Co., Conn., Probate Court, Estate of Jonathan Prescott (1794), file 4418, 25:112–14, Connecticut State Library; digital image in Connecticut Wills and Probate Records at ancestry.com.",
+          "subsequent": "Hartford Co. Probate, Estate of Jonathan Prescott, 25:112–14.",
+          "note": "Root domain ancestry.com in Roman type with descriptive site hierarchy."
+        }
+      }
+    },
+    {
+      "id": "military",
+      "label": "Federal Military Compiled Service & Pension File",
+      "description": "National Archives (NARA) Civil War widow's pension file illustrating RG and NA–location conventions.",
+      "examples": {
+        "ee": {
+          "first": "Hannah (Benson) Aldridge (widow of Pvt. Thomas Aldridge, Co. D, 15th Mass. Inf.), widow's pension application no. 418,220, certificate no. 302,115; Case Files of Approved Pension Applications, 1861–1934; Civil War and Later Pension Files; Record Group 15, Records of the Department of Veterans Affairs; National Archives, Washington, D.C.; digital image, Fold3 (https://www.fold3.com/image/example : accessed 19 April 2026).",
+          "subsequent": "Hannah (Benson) Aldridge, Civil War widow's pension cert. no. 302,115, RG 15, National Archives.",
+          "short_key": "Aldridge Civil War Pension Cert. 302,115"
+        },
+        "cmos": {
+          "first": "Hannah (Benson) Aldridge, Civil War widow's pension certificate no. 302,115 (Pvt. Thomas Aldridge, Co. D, 15th Massachusetts Infantry), Record Group 15, National Archives, Washington, D.C., digital image, Fold3, https://www.fold3.com/image/example.",
+          "subsequent": "Aldridge widow's pension cert. no. 302,115, RG 15, National Archives.",
+          "bibliography": "United States. Department of Veterans Affairs. Civil War and Later Pension Files, 1861–1934. Record Group 15. National Archives, Washington, D.C. Digital images. Fold3. https://www.fold3.com."
+        },
+        "nehgr": {
+          "first": "Civil War widow's pension file of Hannah (Benson) Aldridge (Pvt. Thomas Aldridge, Co. D, 15th Mass. Inf.), cert. no. 302,115, RG 15, National Archives, Washington, D.C., Fold3 (https://www.fold3.com/image/example : accessed 19 April 2026) [hereafter Aldridge Civil War Pension Cert. 302,115].",
+          "subsequent": "Aldridge Civil War Pension Cert. 302,115.",
+          "key_entry": "Aldridge Civil War Pension Cert. 302,115 — Civil War widow's pension file of Hannah (Benson) Aldridge (Thomas Aldridge, 15th Mass. Inf.), cert. no. 302,115, RG 15, National Archives, Washington, D.C.; Fold3 (https://www.fold3.com/image/example : accessed 19 April 2026)."
+        },
+        "ngsq": {
+          "first": "Hannah (Benson) Aldridge, Civil War widow's pension file, certificate no. 302,115 (service of Pvt. Thomas Aldridge, Co. D, 15th Mass. Inf.), Case Files of Approved Pension Applications, Record Group (RG) 15, National Archives (NA)–Washington, D.C.; imaged at www.fold3.com/image/example, accessed 19 Apr 2026.",
+          "subsequent": "Hannah (Benson) Aldridge, widow's pension cert. no. 302,115, RG 15, NA–Washington, D.C.",
+          "note": "Uses Record Group (RG) on first occurrence then RG, National Archives (NA)–Washington, D.C. (or NA if sole NA branch in article) then NA–Washington, D.C., and drops https:// before www.fold3.com."
+        },
+        "tag": {
+          "first": "Civil War widow's pension file of Hannah (Benson) Aldridge (Pvt. Thomas Aldridge, Co. D, 15th Mass. Inf.), cert. no. 302,115, RG 15, National Archives, Washington, D.C.; digital images in Civil War Pensions at fold3.com.",
+          "subsequent": "Aldridge widow's pension cert. no. 302,115, RG 15.",
+          "note": "Uses root domain fold3.com in Roman type with descriptive hierarchy."
+        }
+      }
+    },
+    {
+      "id": "book_article",
+      "label": "Scholarly Journal Article",
+      "description": "Compiled analytical genealogy article demonstrating CMOS volume:page vs. NEHGR Key vs. NGSQ colon form.",
+      "examples": {
+        "ee": {
+          "first": "Arthur H. Bramwell, \"The Three Wives of Samuel Whitmore of Paxton, Massachusetts,\" The American Genealogist 84 (2010): 215–224, specifically 218.",
+          "subsequent": "Bramwell, \"Three Wives of Samuel Whitmore,\" 218.",
+          "short_key": "Bramwell, \"Three Wives of Samuel Whitmore\""
+        },
+        "cmos": {
+          "first": "Arthur H. Bramwell, \"The Three Wives of Samuel Whitmore of Paxton, Massachusetts,\" The American Genealogist 84, no. 3 (July 2010): 215–24, at 218.",
+          "subsequent": "Bramwell, \"Three Wives of Samuel Whitmore,\" 218.",
+          "bibliography": "Bramwell, Arthur H. \"The Three Wives of Samuel Whitmore of Paxton, Massachusetts.\" The American Genealogist 84, no. 3 (July 2010): 215–24."
+        },
+        "nehgr": {
+          "first": "Arthur H. Bramwell, \"The Three Wives of Samuel Whitmore of Paxton, Massachusetts,\" The American Genealogist 84 (2010): 215–24, at 218 [hereafter Bramwell, \"Three Wives of Samuel Whitmore\"].",
+          "subsequent": "Bramwell, \"Three Wives of Samuel Whitmore,\" 218.",
+          "key_entry": "Bramwell, \"Three Wives of Samuel Whitmore\" — Arthur H. Bramwell, \"The Three Wives of Samuel Whitmore of Paxton, Massachusetts,\" The American Genealogist 84 (2010): 215–24."
+        },
+        "ngsq": {
+          "first": "Arthur H. Bramwell, \"The Three Wives of Samuel Whitmore of Paxton, Massachusetts,\" The American Genealogist 84 (Jul 2010): 215–24, specifically 218.",
+          "subsequent": "Bramwell, \"Three Wives of Samuel Whitmore,\" 218.",
+          "note": "Uses inclusive page shortening per CMOS/NGSQ (215–24) and 3-letter periodless month (Jul) if month is shown."
+        },
+        "tag": {
+          "first": "Arthur H. Bramwell, \"The Three Wives of Samuel Whitmore of Paxton, Massachusetts,\" The American Genealogist 84 (2010): 215–24, at 218.",
+          "subsequent": "Bramwell, \"Three Wives of Samuel Whitmore,\" 218.",
+          "note": "Cites author, full title, journal volume, year, and exact page; no Ibid."
+        }
+      }
+    },
+    {
+      "id": "negative_search",
+      "label": "Negative Search (Exhaustive Absence Documentation)",
+      "description": "Demonstrates GPS exhaustive-search negative citation, including NGSQ's rule to keep Ancestry collection titles on negative searches.",
+      "examples": {
+        "ee": {
+          "first": "No marriage record for Samuel Whitmore and Mercy Fowler (1815–1825) was found in a search of Worcester County town vital records; see \"Massachusetts, U.S., Town and Vital Records, 1620–1988,\" database with images, Ancestry (https://www.ancestry.com/search/collections/2495 : accessed 20 April 2026), searched 20 April 2026 using surname variants Whitmore, Whittemore, and Fowler.",
+          "subsequent": "Negative search, \"Massachusetts, U.S., Town and Vital Records, 1620–1988\" (Worcester Co., 1815–1825), Ancestry.",
+          "short_key": "Negative Search, Mass. Town Vital Records (Ancestry)"
+        },
+        "cmos": {
+          "first": "No marriage entry for Samuel Whitmore and Mercy Fowler (1815–1825) appears in \"Massachusetts, U.S., Town and Vital Records, 1620–1988,\" Ancestry, https://www.ancestry.com/search/collections/2495 (accessed April 20, 2026; searched Whitmore/Whittemore and Fowler).",
+          "subsequent": "Negative search, \"Massachusetts Town and Vital Records,\" Ancestry.",
+          "bibliography": "Ancestry. \"Massachusetts, U.S., Town and Vital Records, 1620–1988.\" Database. https://www.ancestry.com/search/collections/2495."
+        },
+        "nehgr": {
+          "first": "Search of \"Massachusetts, U.S., Town and Vital Records, 1620–1988,\" Ancestry (https://www.ancestry.com/search/collections/2495 : accessed 20 April 2026), for the marriage of Samuel Whitmore and Mercy Fowler, 1815–1825 (variants Whitmore/Whittemore), yielded no entries [hereafter Negative Search, Mass. Town Vital Records].",
+          "subsequent": "Negative Search, Mass. Town Vital Records.",
+          "key_entry": "Negative Search, Mass. Town Vital Records — Search of \"Massachusetts, U.S., Town and Vital Records, 1620–1988,\" Ancestry (https://www.ancestry.com/search/collections/2495 : accessed 20 April 2026)."
+        },
+        "ngsq": {
+          "first": "A search of \"Massachusetts, U.S., Town and Vital Records, 1620–1988,\" www.ancestry.com/search/collections/2495, accessed 20 Apr 2026, for a marriage of Samuel Whitmore (also Whittemore) and Mercy Fowler in Worcester Co., Mass., 1815–1825, yielded no record.",
+          "subsequent": "Negative search, \"Massachusetts, U.S., Town and Vital Records, 1620–1988,\" www.ancestry.com/search/collections/2495.",
+          "note": "Unlike positive citations, NGSQ (Rev. Dec 2025) retains Ancestry collection titles for negative searches to document the exact database scope searched."
+        },
+        "tag": {
+          "first": "A search of Massachusetts, U.S., Town and Vital Records, 1620–1988, at ancestry.com (searched 20 April 2026 for Samuel Whitmore/Whittemore and Mercy Fowler, Worcester Co., Mass., 1815–1825) yielded no record.",
+          "subsequent": "Negative search, Massachusetts Town and Vital Records at ancestry.com.",
+          "note": "Retains collection description and root domain ancestry.com without deep link."
+        }
+      }
+    }
+  ]
+}
