@@ -24,7 +24,7 @@
     "level": "national",
     "category": "books_journals",
     "access_type": "open",
-    "notes": "Historical U.S. newspapers (1756–1963) + U.S. newspaper directory."
+    "notes": "Historical U.S. newspapers (1756–1963) + U.S. newspaper directory; official JSON API at loc.gov/collections/chronicling-america/?fo=json."
   },
   {
     "name": "BLM General Land Office",
@@ -529,6 +529,15 @@
     "category": "vital_census",
     "access_type": "open",
     "notes": "1901 & 1911 Censuses (plus 1926 Census rollout starting April 2026), Tithe Applotment Books (1823–1837), Soldiers' Wills, Will Calendars (1858–1922), Valuation House/Field Books."
+  },
+  {
+    "name": "Irish Census & BMD MCP (irish-census-mcp)",
+    "url": "https://github.com/pratkata/irish-census-mcp",
+    "region": "Ireland",
+    "level": "national",
+    "category": "census",
+    "access_type": "open",
+    "notes": "Local FastMCP 2 server over NAI 1821–1851, 1901, 1911 & 1926 censuses + IrishGenealogy.ie BMDs (deceased ancestors only; verify scan images)."
   },
   {
     "name": "NLI Catholic Parish Registers",
